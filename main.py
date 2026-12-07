@@ -13,26 +13,45 @@ def tampilkan_daftar_menu():
 def main():
     tampilkan_daftar_menu()
 
-    kode = int(input("Kode menu    : "))
-    jumlah = int(input("Jumlah porsi : "))
+    total = 0
 
-    if harga_menu(kode) == 0:
-        print("Kode menu tidak ada")
-    elif jumlah <= 0:
-        print("Jumlah porsi harus lebih dari 0")
-    else:
-        total = harga_menu(kode) * jumlah
-        diskon = hitung_diskon(total)
-        tagihan = total_bayar(total, diskon)
+    while True:
+        kode = int(input("Kode menu    : "))
+        jumlah = int(input("Jumlah porsi : "))
 
-        print("Pesanan      :", nama_menu(kode), "x", jumlah)
-        print("Total        : Rp", total)
-        print("Diskon       : Rp", diskon)
-        print("Tagihan      : Rp", tagihan)
+        if harga_menu(kode) == 0:
+            print("Kode menu tidak ada")
+        elif jumlah <= 0:
+            print("Jumlah porsi harus lebih dari 0")
+        else:
+            subtotal = harga_menu(kode) * jumlah
+            total += subtotal
+            print("Pesanan      :", nama_menu(kode), "x", jumlah, "(Rp", subtotal, ")")
 
-        uang = int(input("Uang dibayar : Rp "))
-        print(cek_pembayaran(uang, tagihan))
-        print("Kembalian    : Rp", hitung_kembalian(uang, tagihan))
+        while True:
+            lanjut = input("Pesan lagi? (y/n): ").strip().lower()
+            if lanjut in ("y", "n"):
+                break
+            print("Masukkan 'y' untuk pesan lagi atau 'n' untuk membayar")
+
+        if lanjut == "n":
+            break
+
+    if total == 0:
+        print("Tidak ada pesanan.")
+        return
+
+    diskon = hitung_diskon(total)
+    tagihan = total_bayar(total, diskon)
+
+    print("=== RINGKASAN PEMBAYARAN ===")
+    print("Total        : Rp", total)
+    print("Diskon       : Rp", diskon)
+    print("Tagihan      : Rp", tagihan)
+
+    uang = int(input("Uang dibayar : Rp "))
+    print(cek_pembayaran(uang, tagihan))
+    print("Kembalian    : Rp", hitung_kembalian(uang, tagihan))
 
 
 if __name__ == "__main__":
